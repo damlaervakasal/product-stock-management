@@ -1,0 +1,129 @@
+@import 'variables';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family;
+  color: $text-secondary;
+  background: $bg-page;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: $sidebar-width;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left $transition-sidebar;
+
+  &--sidebar-collapsed {
+    margin-left: $sidebar-collapsed;
+  }
+
+  @media (max-width: 991.98px) {
+    margin-left: 0;
+  }
+}
+
+.page-content {
+  flex: 1;
+  padding: 1.5rem 1.75rem 2rem;
+
+  @media (max-width: 767.98px) {
+    padding: 1rem;
+  }
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @media (max-width: 767.98px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+
+    .btn-brand {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+      padding: 0.625rem 1rem;
+    }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $text-primary;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.25rem;
+  }
+
+  &__desc {
+    font-size: 0.875rem;
+    color: $text-secondary;
+    margin: 0;
+    max-width: 32rem;
+  }
+}
+
+.btn-brand {
+  background: $primary;
+  border: none;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: $radius-sm;
+  transition: background $transition-base, transform $transition-base;
+
+  &:hover:not(:disabled) {
+    background: $primary-hover;
+    color: #fff;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.btn-outline-brand {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  color: $text-primary;
+  font-weight: 500;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: $radius-sm;
+  transition: border-color $transition-base, background $transition-base;
+
+  &:hover:not(:disabled) {
+    border-color: $text-muted;
+    background: $bg-page;
+  }
+}

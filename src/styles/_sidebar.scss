@@ -1,0 +1,208 @@
+@import 'variables';
+
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1040;
+  height: 100vh;
+  width: $sidebar-width;
+  background: $bg-card;
+  border-right: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  transition: width $transition-sidebar;
+  overflow: hidden;
+
+  &--collapsed {
+    width: $sidebar-collapsed;
+  }
+
+  @media (max-width: 991.98px) {
+    transform: translateX(-100%);
+    box-shadow: $shadow-lg;
+
+    &--mobile-open {
+      transform: translateX(0);
+    }
+
+    &--collapsed {
+      width: $sidebar-width;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: $navbar-height;
+    padding: 0 1rem;
+    border-bottom: 1px solid $border-light;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: inherit;
+    transition: background $transition-base;
+
+    &:hover {
+      background: $bg-page;
+    }
+
+    .app-sidebar--collapsed & {
+      justify-content: center;
+      padding: 0 0.5rem;
+    }
+  }
+
+  &__abbr {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-sm;
+    background: linear-gradient(135deg, $primary 0%, #6366f1 100%);
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+
+    .app-sidebar--collapsed & {
+      display: flex;
+    }
+  }
+
+  &__name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    .app-sidebar--collapsed & {
+      display: none;
+    }
+  }
+
+  &__nav {
+    flex: 1;
+    padding: 0.75rem 0.5rem;
+    overflow-y: auto;
+  }
+
+  &__toggle {
+    margin: auto 0.5rem 1rem;
+    width: calc(100% - 1rem);
+    border: 1px solid $border-color;
+    background: $bg-page;
+    color: $text-secondary;
+    border-radius: $radius-sm;
+    padding: 0.5rem;
+    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background $transition-base, color $transition-base;
+
+    &:hover {
+      background: $border-light;
+      color: $text-primary;
+    }
+  }
+
+  &__overlay {
+    display: none;
+
+    @media (max-width: 991.98px) {
+      &.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.4);
+        z-index: 1035;
+      }
+    }
+  }
+}
+
+.sidebar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  &__item {
+    margin-bottom: 0.25rem;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border-radius: $radius-sm;
+    color: $text-secondary;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background $transition-base,
+      color $transition-base;
+
+    &:hover:not(.sidebar-nav__link--active) {
+      background: $bg-page;
+      color: $text-primary;
+
+      .sidebar-nav__icon-wrap {
+        color: $text-primary;
+      }
+    }
+
+    &--active {
+      background: $primary;
+      color: #fff;
+
+      .sidebar-nav__icon-wrap {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+      }
+
+      &:hover {
+        background: $primary-hover;
+        color: #fff;
+
+        .sidebar-nav__icon-wrap {
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  &__icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-sm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.125rem;
+    color: $text-muted;
+    transition: background $transition-base, color $transition-base;
+  }
+
+  &__label {
+    white-space: nowrap;
+    transition: opacity $transition-base;
+
+    .app-sidebar--collapsed & {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+    }
+  }
+}

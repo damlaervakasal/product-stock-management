@@ -1,0 +1,68 @@
+@import 'variables';
+
+.table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid $border-light;
+  background: $bg-page;
+
+  &__info {
+    font-size: 0.8125rem;
+    color: $text-secondary;
+    margin: 0;
+
+    strong {
+      color: $text-primary;
+      font-weight: 600;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  &__btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    background: $bg-card;
+    color: $text-secondary;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background $transition-base, border-color $transition-base, color $transition-base;
+
+    &:hover:not(:disabled) {
+      border-color: $text-muted;
+      color: $text-primary;
+      background: $bg-card;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &--active {
+      background: $primary;
+      border-color: $primary;
+      color: #fff;
+
+      &:hover {
+        background: $primary-hover;
+        border-color: $primary-hover;
+        color: #fff;
+      }
+    }
+  }
+}

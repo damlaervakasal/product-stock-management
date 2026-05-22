@@ -1,0 +1,65 @@
+@import 'variables';
+
+.stock-modal {
+  &.fade .modal-dialog {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &.show .modal-dialog {
+    transform: none;
+  }
+
+  &__dialog {
+    max-width: 440px;
+  }
+
+  &__content {
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    overflow: hidden;
+  }
+
+  &__header {
+    border-bottom: 1px solid $border-light;
+    padding: 1.375rem 1.5rem;
+  }
+
+  .modal-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: $text-primary;
+  }
+
+  .btn-close:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  &__body {
+    padding: 1.5rem;
+    max-height: min(60vh, calc(100dvh - 14rem));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__dialog {
+    @media (max-width: 575.98px) {
+      margin: 0.75rem;
+      max-width: calc(100% - 1.5rem);
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    border-top: 1px solid $border-light;
+    padding: 1rem 1.5rem 1.25rem;
+    background: $bg-page;
+  }
+
+}

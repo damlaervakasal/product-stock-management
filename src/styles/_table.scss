@@ -1,0 +1,333 @@
+@import 'variables';
+
+$inventory-table-thead-height: 3rem;
+$inventory-table-row-height: 4.25rem;
+$inventory-table-visible-rows: 5;
+
+.inventory-table-wrap {
+  --inventory-visible-rows: #{$inventory-table-visible-rows};
+  --inventory-row-height: #{$inventory-table-row-height};
+  --inventory-thead-height: #{$inventory-table-thead-height};
+
+  max-height: calc(
+    var(--inventory-thead-height) + var(--inventory-visible-rows) * var(--inventory-row-height)
+  );
+  min-height: calc(var(--inventory-thead-height) + 2 * var(--inventory-row-height));
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  @media (min-width: 768px) {
+    border-bottom: 1px solid $border-light;
+  }
+
+  @media (max-width: 767.98px) {
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    border-bottom: none;
+  }
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: $bg-page;
+
+    th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $text-muted;
+      border-bottom: 1px solid $border-color;
+      white-space: nowrap;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid $border-light;
+    transition: background $transition-base;
+
+    @media (min-width: 768px) {
+      min-height: $inventory-table-row-height;
+    }
+
+    &:hover {
+      background: rgba($primary, 0.03);
+    }
+
+    &.row--inactive {
+      opacity: 0.65;
+
+      .product-cell__name {
+        color: $inactive;
+        text-decoration: line-through;
+        text-decoration-color: $border-color;
+      }
+    }
+
+    &.row--out-of-stock {
+      background: rgba($danger, 0.04);
+
+      &:hover {
+        background: rgba($danger, 0.07);
+      }
+    }
+
+    &.row--low-stock:not(.row--out-of-stock) {
+      background: rgba($warning, 0.04);
+    }
+  }
+
+  td {
+    padding: 0.875rem 1rem;
+    vertical-align: middle;
+    color: $text-primary;
+  }
+
+  .col-price,
+  .col-stock {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .col-actions {
+    text-align: right;
+    width: 1%;
+    white-space: nowrap;
+    padding-right: 1.25rem;
+  }
+
+  thead .col-actions {
+    text-align: right;
+  }
+}
+
+.btn-stock-update {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: $text-primary;
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background $transition-base,
+    border-color $transition-base,
+    color $transition-base,
+    box-shadow $transition-base,
+    transform $transition-base;
+
+  &__icon {
+    font-size: 0.9375rem;
+    color: $primary;
+    line-height: 1;
+    transition: color $transition-base;
+  }
+
+  &__label {
+    letter-spacing: 0.01em;
+  }
+
+  &:hover:not(:disabled) {
+    background: $primary-soft;
+    border-color: rgba($primary, 0.35);
+    color: $primary-hover;
+    box-shadow: $shadow-sm;
+
+    .btn-stock-update__icon {
+      color: $primary-hover;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &__thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-sm;
+    object-fit: cover;
+    background: $bg-input;
+    border: 1px solid $border-color;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-weight: 600;
+    color: $text-primary;
+    display: block;
+    line-height: 1.3;
+  }
+
+  &__sku {
+    font-size: 0.75rem;
+    color: $text-muted;
+    font-family: ui-monospace, monospace;
+  }
+}
+
+.stock-qty {
+  font-weight: 600;
+
+  &--zero {
+    color: $danger;
+    font-weight: 700;
+  }
+
+  &--low {
+    color: $warning;
+  }
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: $radius-full;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+
+  &--active {
+    background: $success-bg;
+    color: $success;
+  }
+
+  &--inactive {
+    background: $inactive-bg;
+    color: $inactive;
+  }
+
+  &--out {
+    background: $danger-bg;
+    color: $danger;
+  }
+
+  &--low {
+    background: $warning-bg;
+    color: darken($warning, 8%);
+  }
+}
+
+.skeleton-row td {
+  padding: 1rem;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, $border-light 25%, $bg-input 50%, $border-light 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+  border-radius: $radius-sm;
+
+  &--text {
+    height: 14px;
+  }
+
+  &--thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-sm;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .inventory-table .col-optional,
+  .inventory-table .col-sku-desktop {
+    display: none !important;
+  }
+
+  .inventory-table thead {
+    display: none;
+  }
+
+  .inventory-table tbody tr {
+    display: block;
+    margin-bottom: 0.75rem;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    padding: 0.5rem;
+    background: $bg-card;
+  }
+
+  .inventory-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border: none;
+
+    &::before {
+      content: attr(data-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: $text-muted;
+      margin-right: 1rem;
+    }
+  }
+
+  .inventory-table td.col-actions {
+    justify-content: flex-end;
+    padding-top: 0.75rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid $border-light;
+
+    &::before {
+      align-self: center;
+    }
+
+    .btn-stock-update {
+      width: 100%;
+      max-width: none;
+      min-height: 44px;
+      padding: 0.625rem 1rem;
+    }
+  }
+
+  .inventory-table td[data-label='Stock'] {
+    .status-badge {
+      display: none;
+    }
+  }
+}
